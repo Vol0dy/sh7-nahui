@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Note : MonoBehaviour , IInteractable
 {
-    public bool noteRead;
+    public bool isOpen;
     [TextArea]
     public string text;
     public TMP_Text tmpText;
@@ -11,19 +11,19 @@ public class Note : MonoBehaviour , IInteractable
     void Show()
     {
             tmpText.text = text;
-            noteRead = true;
+            isOpen = true;
             panel.SetActive(true);
     }
     void Hide()
     {
         
-            noteRead = false;
+            isOpen = false;
             panel.SetActive(false);
         
     }
     public void Interact()
     {
-        if(noteRead == false)
+        if(isOpen == false)
         {
             Show();
         }
@@ -37,7 +37,7 @@ public class Note : MonoBehaviour , IInteractable
         if(player.CompareTag("Player") == true)
         {
             
-            if(noteRead == true)
+            if(isOpen == true)
             {
                 Hide();
             }

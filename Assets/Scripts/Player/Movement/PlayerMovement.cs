@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
     public float turnSpeed = 120f;
 
     public float moveSpeed = 2f;
+
+    public float runSpeed = 4f;
     private CharacterController controller;
    
        void Start()
@@ -43,6 +45,11 @@ public class PlayerMovement : MonoBehaviour
         {
             moveDir -= 1;
         }
-        controller.Move(transform.forward * moveDir *moveSpeed * Time.deltaTime );
+        float speed = moveSpeed;
+        if(moveDir > 0 && Keyboard.current.shiftKey.isPressed )
+        {
+            speed = runSpeed;
+        }
+        controller.Move(transform.forward * moveDir * speed * Time.deltaTime );
     }
 }
