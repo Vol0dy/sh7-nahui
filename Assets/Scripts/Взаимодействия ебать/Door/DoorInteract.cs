@@ -4,6 +4,7 @@ using UnityEngine;
 public class DoorInteract : MonoBehaviour, IInteractable
 {
     public Transform doorZone;
+    public keyDoor requiredkey;
     
     public bool open;
     void Open()
@@ -13,6 +14,13 @@ public class DoorInteract : MonoBehaviour, IInteractable
     }
     public void Interact()
     {
+        if(requiredkey != null && requiredkey.isPicked == false)
+        {
+            Debug.Log("Заперто");
+            return;
+        }
+        else 
+        {
         if (!open)
             {
                 Open();
@@ -20,6 +28,7 @@ public class DoorInteract : MonoBehaviour, IInteractable
             else
             {
                 Close();
+            }
             }
     }
     void Close()

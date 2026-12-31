@@ -1,15 +1,20 @@
 using UnityEngine;
 
-public class keyDoor : MonoBehaviour
+public class keyDoor : MonoBehaviour, IInteractable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public bool isPicked;
+
+    public void Interact()
+    {
+        isPicked = true;
+        gameObject.SetActive(false);
+    }
+       void Start()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+     void Update()
     {
         
     }
